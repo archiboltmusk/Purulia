@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-03",
+ "checked": "2026-12-04",
  "districts": {
   "alipurduar": {
    "source": "https://alipurduar.gov.in/about-district/whos-who/",
@@ -138,7 +138,7 @@
   },
   "dakshin-dinajpur": {
    "dm": {
-    "name": "Sh. Balasubramanian T",
+    "name": "Shri. Balasubramanian T",
     "role": "District Magistrate"
    },
    "dm_source": "https://ddinajpur.nic.in/"
@@ -188,6 +188,13 @@
      "email": "darj.pul.dev.block@gmail.com"
     }
    }
+  },
+  "hooghly": {
+   "dm": {
+    "name": "Shri Khursheed Ali Qadri",
+    "role": "District Magistrate"
+   },
+   "dm_source": "https://hooghly.gov.in/"
   },
   "howrah": {
    "source": "https://howrah.gov.in/whos-who/",
@@ -276,7 +283,7 @@
     "email": "dm-jlp@nic.in"
    },
    "zp": {
-    "name": "Shri Sushamay Biswas",
+    "name": "Shri Pankaj Tamang",
     "role": "Additional District Magistrate (Zilla Parishad)"
    },
    "bdo": {
@@ -375,7 +382,7 @@
      "name": "Shri Sovan Das"
     },
     "Pedong": {
-     "name": "Shri Chewang Tamang"
+     "name": "Shri Swapnil Chakraborty"
     }
    }
   },
@@ -438,7 +445,7 @@
      "phone": "7719360734"
     },
     "Ratua-I": {
-     "name": "Shri Abhishek Chaudhary",
+     "name": "Shri Koushik Pramanik",
      "phone": "7719360735"
     }
    }
@@ -548,8 +555,7 @@
     "role": "District Magistrate",
     "phone": "03325846200",
     "email": "dm-bar-wb@nic.in"
-   },
-   "dm_source": "https://north24parganas.gov.in/"
+   }
   },
   "paschim-bardhaman": {
    "source": "https://paschimbardhaman.gov.in/about-district/whos-who/",

@@ -2,7 +2,7 @@
  "districts": {
   "alipurduar": {
    "about": {
-    "revid": 1374618605,
+    "revid": 1388710437,
     "text": "Alipurduar district, is one of the 23 districts of the state of West Bengal in India. The district is the part of Jalpaiguri Division. Alipurduar city is the headquarters of the district. It was made a district by bifurcating Jalpaiguri district on June 25, 2014. This is the easternmost district of West Bengal. It is situated in the Western Dooars natural region, in the foothills of the Bengal Himalayas."
    },
    "area_km2": 3383.0,
@@ -15,10 +15,10 @@
     "homes": 365004,
     "of_india": 755,
     "of_wb": 22,
-    "pct": 58.53,
+    "pct": 58.59,
     "rank_india": 678,
     "rank_wb": 9,
-    "tap": 213652
+    "tap": 213852
    },
    "lgd": 664,
    "name": "Alipurduar",
@@ -31,7 +31,7 @@
   },
   "bankura": {
    "about": {
-    "revid": 1374981715,
+    "revid": 1386426175,
     "text": "Bankura district is an administrative unit in the Indian state of West Bengal. It is part of Medinipur division—one of the five administrative divisions of West Bengal. Bankura district is surrounded by Purba Bardhaman district and Paschim Bardhaman district in the north, Purulia district in the west, Jhargram district and Paschim Medinipur district in the south, and some part of Hooghly district in the east."
    },
    "area_km2": 6882.0,
@@ -52,7 +52,7 @@
     "pct": 58.42,
     "rank_india": 680,
     "rank_wb": 10,
-    "tap": 433783
+    "tap": 433799
    },
    "lgd": 305,
    "name": "Bankura",
@@ -64,7 +64,7 @@
   },
   "birbhum": {
    "about": {
-    "revid": 1382427293,
+    "revid": 1388878250,
     "text": "Birbhum district is an administrative unit in the Indian state of West Bengal. It is the northernmost district of Burdwan division—one of the five administrative divisions of West Bengal. The district headquarters is in Suri. Other important cities are Rampurhat, Bolpur and Sainthia."
    },
    "area_km2": 4545.0,
@@ -82,10 +82,10 @@
     "homes": 854370,
     "of_india": 755,
     "of_wb": 22,
-    "pct": 44.27,
+    "pct": 44.35,
     "rank_india": 720,
     "rank_wb": 17,
-    "tap": 378226
+    "tap": 378911
    },
    "lgd": 307,
    "name": "Birbhum",
@@ -97,7 +97,7 @@
   },
   "cooch-behar": {
    "about": {
-    "revid": 1377515131,
+    "revid": 1389228810,
     "text": "Cooch Behar district, also known as Koch Bihar district, is one of the 23 districts of the state of West Bengal in India. The district is a part of the Jalpaiguri Division. Cooch Behar city serves as the headquarters of the district. This district was a Princely state until 1949 CE. The district consists of the flat plains of North Bengal and has several rivers: the most notable being the Teesta, Jaldhaka and Torsa."
    },
    "area_km2": 3387.0,
@@ -115,10 +115,10 @@
     "homes": 696553,
     "of_india": 755,
     "of_wb": 22,
-    "pct": 67.05,
-    "rank_india": 638,
+    "pct": 67.07,
+    "rank_india": 639,
     "rank_wb": 5,
-    "tap": 467036
+    "tap": 467165
    },
    "lgd": 308,
    "name": "Cooch Behar",
@@ -148,10 +148,10 @@
     "homes": 338391,
     "of_india": 755,
     "of_wb": 22,
-    "pct": 54.47,
+    "pct": 54.72,
     "rank_india": 691,
     "rank_wb": 13,
-    "tap": 184321
+    "tap": 185169
    },
    "lgd": 310,
    "name": "Dakshin Dinajpur",
@@ -163,7 +163,7 @@
   },
   "darjeeling": {
    "about": {
-    "revid": 1380152676,
+    "revid": 1384571444,
     "text": "Darjeeling district is the northernmost district of the state of West Bengal in eastern India in the foothills of the Himalayas, in the eastern Sivalik Hills.The district is famous for its hill station and Darjeeling tea. Darjeeling is the district headquarters. Kurseong, Siliguri and Mirik, three major towns in the district, are the subdivisional headquarters of the district."
    },
    "area_km2": 3149.0,
@@ -181,10 +181,10 @@
     "homes": 340994,
     "of_india": 755,
     "of_wb": 22,
-    "pct": 49.74,
+    "pct": 49.77,
     "rank_india": 705,
     "rank_wb": 16,
-    "tap": 169599
+    "tap": 169716
    },
    "lgd": 309,
    "name": "Darjeeling",
@@ -214,10 +214,10 @@
     "homes": 975515,
     "of_india": 755,
     "of_wb": 22,
-    "pct": 68.14,
+    "pct": 68.26,
     "rank_india": 631,
     "rank_wb": 4,
-    "tap": 664741
+    "tap": 665856
    },
    "lgd": 312,
    "name": "Hooghly",
@@ -247,10 +247,10 @@
     "homes": 677705,
     "of_india": 755,
     "of_wb": 22,
-    "pct": 61.72,
+    "pct": 61.8,
     "rank_india": 664,
     "rank_wb": 7,
-    "tap": 418285
+    "tap": 418819
    },
    "lgd": 313,
    "name": "Howrah",
@@ -280,10 +280,10 @@
     "homes": 438180,
     "of_india": 755,
     "of_wb": 22,
-    "pct": 53.49,
+    "pct": 53.52,
     "rank_india": 694,
     "rank_wb": 14,
-    "tap": 234362
+    "tap": 234526
    },
    "lgd": 314,
    "name": "Jalpaiguri",
@@ -295,7 +295,7 @@
   },
   "jhargram": {
    "about": {
-    "revid": 1382003418,
+    "revid": 1384033116,
     "text": "Jhargram is a district in the state of West Bengal, India.The district lies between the Kangsabati River in the north and the Subarnarekha in the south. Jhargram has one of the lowest population densities among the districts of West Bengal, with almost all its population living in rural areas. It is a popular tourist destination known for its sal forests, elephants, ancient temples and royal palaces."
    },
    "area_km2": 3037.64,
@@ -306,10 +306,10 @@
     "homes": 255391,
     "of_india": 755,
     "of_wb": 22,
-    "pct": 61.09,
-    "rank_india": 667,
+    "pct": 61.24,
+    "rank_india": 666,
     "rank_wb": 8,
-    "tap": 156018
+    "tap": 156388
    },
    "lgd": 703,
    "name": "Jhargram",
@@ -335,10 +335,10 @@
     "homes": 64555,
     "of_india": 755,
     "of_wb": 22,
-    "pct": 55.61,
+    "pct": 55.71,
     "rank_india": 688,
     "rank_wb": 12,
-    "tap": 35900
+    "tap": 35966
    },
    "lgd": 702,
    "name": "Kalimpong",
@@ -393,10 +393,10 @@
     "homes": 870236,
     "of_india": 755,
     "of_wb": 22,
-    "pct": 38.55,
+    "pct": 38.72,
     "rank_india": 731,
     "rank_wb": 21,
-    "tap": 335506
+    "tap": 336929
    },
    "lgd": 316,
    "name": "Malda",
@@ -408,7 +408,7 @@
   },
   "murshidabad": {
    "about": {
-    "revid": 1379411953,
+    "revid": 1385490308,
     "text": "Murshidabad district is a district in the Indian state of West Bengal. Situated on the left bank of the river Ganges, the district is very fertile. Covering an area of 5,341 km2 and having a population 7.103 million, it is a densely populated district and the ninth most populous in India . Berhampore city is the headquarters of the district."
    },
    "area_km2": 5324.0,
@@ -426,10 +426,10 @@
     "homes": 1678382,
     "of_india": 755,
     "of_wb": 22,
-    "pct": 43.8,
+    "pct": 43.87,
     "rank_india": 721,
     "rank_wb": 18,
-    "tap": 735079
+    "tap": 736332
    },
    "lgd": 319,
    "name": "Murshidabad",
@@ -459,10 +459,10 @@
     "homes": 1193370,
     "of_india": 755,
     "of_wb": 22,
-    "pct": 89.02,
-    "rank_india": 439,
+    "pct": 89.08,
+    "rank_india": 440,
     "rank_wb": 1,
-    "tap": 1062305
+    "tap": 1063093
    },
    "lgd": 320,
    "name": "Nadia",
@@ -492,10 +492,10 @@
     "homes": 1433870,
     "of_india": 755,
     "of_wb": 22,
-    "pct": 66.85,
-    "rank_india": 641,
+    "pct": 66.87,
+    "rank_india": 642,
     "rank_wb": 6,
-    "tap": 958577
+    "tap": 958879
    },
    "lgd": 303,
    "name": "North 24 Parganas",
@@ -520,10 +520,10 @@
     "homes": 255243,
     "of_india": 755,
     "of_wb": 22,
-    "pct": 72.78,
+    "pct": 72.85,
     "rank_india": 599,
     "rank_wb": 3,
-    "tap": 185763
+    "tap": 185952
    },
    "lgd": 704,
    "name": "Paschim Bardhaman",
@@ -535,8 +535,8 @@
   },
   "paschim-medinipur": {
    "about": {
-    "revid": 1377063498,
-    "text": "Paschim Medinipur district is one of the districts of the state of West Bengal, India. It was formed on 1 January 2002 after the partition of Midnapore into Paschim Medinipur and Purba Medinipur. On 4 April 2017, the Jhargram subdivision was upgraded to a district. GDP of West Midnapore district is 12 billion USD."
+    "revid": 1388183350,
+    "text": "Paschim Medinipur district is one of the districts of the state of West Bengal, India. It was formed on 1 January 2002 after the partition of Midnapore into Paschim Medinipur and Purba Medinipur. On 4 April 2017, the Jhargram subdivision was upgraded to a district. GDP of West Midnapore district is US$12 billion."
    },
    "area_km2": 6308.0,
    "aspirational": false,
@@ -556,7 +556,7 @@
     "pct": 40.36,
     "rank_india": 730,
     "rank_wb": 20,
-    "tap": 420791
+    "tap": 420858
    },
    "lgd": 318,
    "name": "Paschim Medinipur",
@@ -568,7 +568,7 @@
   },
   "purba-bardhaman": {
    "about": {
-    "revid": 1382427491,
+    "revid": 1388052462,
     "text": "Purba Bardhaman district is in the Indian state of West Bengal. Its headquarters is in Bardhaman. It was formed on 7 April 2017 after the division of the previous Bardhaman district."
    },
    "area_km2": 5432.69,
@@ -581,10 +581,10 @@
     "homes": 1120030,
     "of_india": 755,
     "of_wb": 22,
-    "pct": 76.78,
-    "rank_india": 573,
+    "pct": 76.88,
+    "rank_india": 572,
     "rank_wb": 2,
-    "tap": 859944
+    "tap": 861097
    },
    "lgd": 306,
    "name": "Purba Bardhaman",
@@ -614,10 +614,10 @@
     "homes": 1163833,
     "of_india": 755,
     "of_wb": 22,
-    "pct": 56.1,
+    "pct": 56.26,
     "rank_india": 687,
     "rank_wb": 11,
-    "tap": 652851
+    "tap": 654779
    },
    "lgd": 317,
    "name": "Purba Medinipur",
@@ -662,7 +662,7 @@
   },
   "south-24-parganas": {
    "about": {
-    "revid": 1378826019,
+    "revid": 1389462369,
     "text": "South 24 Parganas (abbr. 24 PGS ), or sometimes South Twenty Four Parganas and Dakshin 24 Parganas, is a district in the Indian state of West Bengal, headquartered in Alipore, with its Zilla Parishad in Baruipur. It is the largest district of West Bengal by area and second largest by population. It is the sixth most populous district in India ."
    },
    "area_km2": 9960.0,
@@ -680,10 +680,10 @@
     "homes": 1914544,
     "of_india": 755,
     "of_wb": 22,
-    "pct": 52.71,
+    "pct": 52.78,
     "rank_india": 697,
     "rank_wb": 15,
-    "tap": 1009081
+    "tap": 1010568
    },
    "lgd": 304,
    "name": "South 24 Parganas",
@@ -713,10 +713,10 @@
     "homes": 581492,
     "of_india": 755,
     "of_wb": 22,
-    "pct": 41.39,
+    "pct": 41.7,
     "rank_india": 728,
     "rank_wb": 19,
-    "tap": 240667
+    "tap": 242472
    },
    "lgd": 311,
    "name": "Uttar Dinajpur",
@@ -727,7 +727,7 @@
    "wikipedia": "https://en.wikipedia.org/wiki/Uttar_Dinajpur_district"
   }
  },
- "generated": "2026-11-03",
+ "generated": "2026-12-04",
  "nfhs": {
   "districts": {
    "Bankura": {
@@ -2243,12 +2243,12 @@
  "sources": {
   "jjm": {
    "name": "Jal Jeevan Mission dashboard, Ministry of Jal Shakti",
-   "read": "2026-11-03",
+   "read": "2026-12-04",
    "url": "https://ejalshakti.gov.in/jjmreport/JJMDistrictView.aspx"
   },
   "nfhs": {
    "name": "NFHS-5 (2019-21) and NFHS-4 (2015-16) district fact sheets, IIPS / MoHFW",
-   "read": "2026-11-03",
+   "read": "2026-12-04",
    "url": "https://rchiips.org/nfhs/districtfactsheet_NFHS-5.shtml"
   },
   "niti": {
@@ -2258,12 +2258,12 @@
   "wikidata": {
    "licence": "CC0",
    "name": "Wikidata (Census of India 2011 figures)",
-   "read": "2026-11-03"
+   "read": "2026-12-04"
   },
   "wikipedia": {
    "licence": "CC BY-SA 4.0",
    "name": "Wikipedia",
-   "read": "2026-11-03"
+   "read": "2026-12-04"
   }
  }
 }
