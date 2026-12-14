@@ -11,3 +11,15 @@ updates:
     groups:
       browser-tests:
         patterns: ['*']
+  - package-ecosystem: npm
+    directory: /desktop
+    schedule:
+      interval: monthly
+  - package-ecosystem: cargo
+    directory: /desktop/src-tauri
+    schedule:
+      interval: monthly
+  - package-ecosystem: npm
+    directory: /mobile
+    schedule:
+      interval: monthly
