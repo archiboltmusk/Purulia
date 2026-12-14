@@ -1,0 +1,23 @@
+name: Ingest Minister Statements
+
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate Union Ministers seed
+        run: python3 tools/build_union_ministers.py > /tmp/ministers.json
+      - name: Run PIB/Sansad statement ingester
+        run: python3 tools/ingest_pib.py > /tmp/statements.json
