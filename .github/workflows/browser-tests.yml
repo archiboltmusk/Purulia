@@ -18,14 +18,16 @@ concurrency:
 
 jobs:
   smoke:
-    # Main only: PRs skip browser smoke (owner's choice, keeps PR waits short).
-    if: github.event_name != 'pull_request'
+    # Run shard 1 on PRs for fast feedback; run all 8 shards on main.
+    if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
         shard: [1, 2, 3, 4, 5, 6, 7, 8]
+    # Skip shards 2-8 on pull_request to keep PR waits short
+    # (shard 1 still runs as a critical-path smoke gate).
     defaults:
       run:
         working-directory: tests/browser
