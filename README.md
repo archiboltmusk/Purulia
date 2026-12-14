@@ -1,12 +1,12 @@
 # Parishkar
 
-[![Live Site](https://img.shields.io/badge/live-site-brightgreen)](https://archiboltmusk.github.io/Purulia/)
+[![Live Site](https://img.shields.io/badge/live-site-brightgreen)](https://archiboltmusk.github.io/parishkar/)
 
 Parishkar is a civic website for all of India. A resident reports a civic problem at a place with a live photo and GPS; the report is routed to the office responsible and stays open until someone takes a new photo of the spot showing it fixed. Records of public data (officials, leaders, schools, districts, promises) sit alongside it, each figure with its source.
 
 West Bengal and Purulia are the first test bed: the most detailed data is there, and each feature is built so it can be applied to any district or town in India.
 
-**Live:** [archiboltmusk.github.io/Purulia](https://archiboltmusk.github.io/Purulia/) · report map: [kasa.html](https://archiboltmusk.github.io/Purulia/kasa.html) · mirror: [purulia.vercel.app](https://purulia.vercel.app/)
+**Live:** [archiboltmusk.github.io/parishkar](https://archiboltmusk.github.io/parishkar/) · report map: [kasa.html](https://archiboltmusk.github.io/parishkar/kasa.html) · mirror: [purulia.vercel.app](https://purulia.vercel.app/)
 
 ---
 
@@ -61,7 +61,7 @@ Every dataset below is produced by a script in `tools/`. Do not edit the output 
 A static site: plain HTML, CSS and JavaScript, no build step. The backend is Supabase (Postgres RPCs and edge functions).
 
 ```bash
-git clone https://github.com/archiboltmusk/Purulia.git
+git clone https://github.com/archiboltmusk/parishkar.git
 cd Purulia
 python3 -m http.server 8000   # then open http://localhost:8000/
 ```

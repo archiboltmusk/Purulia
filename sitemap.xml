@@ -1,51 +1,51 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://archiboltmusk.github.io/Purulia/</loc>
+    <loc>https://archiboltmusk.github.io/parishkar/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://archiboltmusk.github.io/Purulia/blueprint.html</loc>
+    <loc>https://archiboltmusk.github.io/parishkar/blueprint.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://archiboltmusk.github.io/Purulia/data.html</loc>
+    <loc>https://archiboltmusk.github.io/parishkar/data.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://archiboltmusk.github.io/Purulia/join.html</loc>
+    <loc>https://archiboltmusk.github.io/parishkar/join.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://archiboltmusk.github.io/Purulia/kasa.html</loc>
+    <loc>https://archiboltmusk.github.io/parishkar/kasa.html</loc>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://archiboltmusk.github.io/Purulia/analytics.html</loc>
+    <loc>https://archiboltmusk.github.io/parishkar/analytics.html</loc>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://archiboltmusk.github.io/Purulia/methodology.html</loc>
+    <loc>https://archiboltmusk.github.io/parishkar/methodology.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://archiboltmusk.github.io/Purulia/communities.html</loc>
+    <loc>https://archiboltmusk.github.io/parishkar/communities.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
-  <url><loc>https://archiboltmusk.github.io/Purulia/changelog.html</loc></url>
-  <url><loc>https://archiboltmusk.github.io/Purulia/digest.html</loc></url>
-  <url><loc>https://archiboltmusk.github.io/Purulia/ward.html</loc></url>
-  <url><loc>https://archiboltmusk.github.io/Purulia/promises.html</loc><changefreq>daily</changefreq></url>
-  <url><loc>https://archiboltmusk.github.io/Purulia/noticeboard.html</loc><changefreq>daily</changefreq></url>
-  <url><loc>https://archiboltmusk.github.io/Purulia/circle.html</loc><changefreq>monthly</changefreq></url>
-  <url><loc>https://archiboltmusk.github.io/Purulia/tourism.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://archiboltmusk.github.io/parishkar/changelog.html</loc></url>
+  <url><loc>https://archiboltmusk.github.io/parishkar/digest.html</loc></url>
+  <url><loc>https://archiboltmusk.github.io/parishkar/ward.html</loc></url>
+  <url><loc>https://archiboltmusk.github.io/parishkar/promises.html</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://archiboltmusk.github.io/parishkar/noticeboard.html</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://archiboltmusk.github.io/parishkar/circle.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://archiboltmusk.github.io/parishkar/tourism.html</loc><changefreq>monthly</changefreq></url>
 </urlset>
 
