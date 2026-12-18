@@ -29,7 +29,7 @@ const SECTIONS: { title: Key; items: [Key, string][] }[] = [
   { title: 'grp_places', items: [['sec_kasa', 'kasa.html'], ['sec_ward', 'ward.html'], ['sec_districts', 'districts.html'], ['sec_data', 'data.html']] },
   { title: 'grp_account', items: [['sec_works', 'works.html'], ['sec_promises', 'promises.html'], ['sec_noticeboard', 'noticeboard.html'], ['sec_municipality', 'municipality.html'], ['sec_analytics', 'analytics.html'], ['sec_digest', 'digest.html']] },
   { title: 'grp_services', items: [['sec_schools', 'schools.html'], ['sec_toilets', 'toilets.html'], ['sec_waste', 'waste.html'], ['sec_snakes', 'snakes.html'], ['sec_dogs', 'dogs.html'], ['sec_pandals', 'pandals.html']] },
-  { title: 'grp_part', items: [['sec_adopt', 'adopt.html'], ['sec_communities', 'communities.html'], ['sec_routes', 'routes.html'], ['sec_assistant', 'assistant.html'], ['sec_addtown', 'add-town.html'], ['sec_suggest', 'suggest-feature.html'], ['sec_join', 'join.html']] },
+  { title: 'grp_part', items: [['sec_adopt', 'adopt.html'], ['sec_communities', 'communities.html'], ['sec_routes', 'routes.html'], ['sec_addtown', 'add-town.html'], ['sec_suggest', 'suggest-feature.html'], ['sec_join', 'join.html']] },
   { title: 'grp_about', items: [['sec_circle', 'circle.html'], ['sec_blueprint', 'blueprint.html'], ['sec_methodology', 'methodology.html'], ['sec_rules', 'rules.html'], ['sec_privacy', 'privacy.html'], ['sec_terms', 'terms.html'], ['sec_grievance', 'grievance.html'], ['sec_changelog', 'changelog.html']] },
 ];
 

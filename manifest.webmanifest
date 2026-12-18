@@ -33,17 +33,6 @@
           "sizes": "192x192"
         }
       ]
-    },
-    {
-      "name": "Ask Parishkar",
-      "short_name": "Ask",
-      "url": "assistant.html",
-      "icons": [
-        {
-          "src": "kasa-icon-192.png",
-          "sizes": "192x192"
-        }
-      ]
     }
   ]
 }
