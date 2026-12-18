@@ -16,6 +16,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.45.4';
 import webpush from 'npm:web-push@3.6.7';
 import { buildMessage, isGone } from './message.ts';
+import { corsHeaders } from '../_shared/cors.ts';
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const ANON_KEY = Deno.env.get('SUPABASE_ANON_KEY')!;
@@ -28,20 +29,16 @@ const VAPID_SUBJECT = Deno.env.get('VAPID_SUBJECT') ?? '';
 const EXPO_PREFIX = 'https://exp.host/--/expo-push/';
 const EXPO_SEND = 'https://exp.host/--/api/v2/push/send';
 
-const CORS = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
-};
+// CORS handled via shared corsHeaders(req)
 
-function reply(status: number, body: unknown) {
-  return new Response(JSON.stringify(body), { status, headers: { ...CORS, 'Content-Type': 'application/json' } });
+function reply(status: number, body: unknown, req?: Request) {
+  return new Response(JSON.stringify(body), { status, headers: { ...corsHeaders(req), 'Content-Type': 'application/json' } });
 }
 
 interface Target { id: string; endpoint: string; p256dh: string; auth: string; lang: string; distance_m: number }
 
 Deno.serve(async (req) => {
-  if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders(req) });
   if (req.method !== 'POST') return reply(405, { error: 'POST only' });
   const webOk = !!(VAPID_PUBLIC && VAPID_PRIVATE && VAPID_SUBJECT);
   if (!PAGE_URL) return reply(503, { error: 'alerts not configured' });

@@ -2,6 +2,7 @@
 // URL: /kasa-unsubscribe?token=...
 
 import { createClient } from 'npm:@supabase/supabase-js@2.45.4';
+import { corsHeaders } from '../_shared/cors.ts';
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
@@ -12,10 +13,7 @@ Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response(null, {
       status: 204,
-      headers: {
-        'Access-Control-Allow-Origin': '*',
-        'Access-Control-Allow-Methods': 'GET, OPTIONS',
-      },
+      headers: corsHeaders(req, 'GET, OPTIONS'),
     });
   }
 
@@ -90,7 +88,7 @@ ${
 </html>`,
     {
       status: success ? 200 : 400,
-      headers: { 'Content-Type': 'text/html; charset=utf-8', 'Access-Control-Allow-Origin': '*' },
+      headers: { ...corsHeaders(req, 'GET, OPTIONS'), 'Content-Type': 'text/html; charset=utf-8' },
     }
   );
 });

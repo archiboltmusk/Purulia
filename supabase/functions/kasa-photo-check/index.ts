@@ -15,6 +15,7 @@ import { encodeBase64 } from 'jsr:@std/encoding@1/base64';
 import * as jose from 'npm:jose@5.8.0';
 import exifParser from 'npm:exif-parser@0.1.12';
 import { JPEG_OPTIONS, dhashFromGray, garbageScore, grayThumb, isPhotoPath, isUnsafe, visionHealthFromError } from './logic.ts';
+import { corsHeaders } from '../_shared/cors.ts';
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const ANON_KEY = Deno.env.get('SUPABASE_ANON_KEY')!;
@@ -24,14 +25,10 @@ const JWT_SECRET = Deno.env.get('KASA_PHOTO_TOKEN_SECRET');
 const MAX_BYTES = 6 * 1024 * 1024;
 const EXIF_MATCH_THRESHOLD = 100; // meters — allow ±100m drift in GPS
 
-const CORS = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
-};
+// CORS handled via shared corsHeaders(req)
 
-function reply(status: number, body: unknown) {
-  return new Response(JSON.stringify(body), { status, headers: { ...CORS, 'Content-Type': 'application/json' } });
+function reply(status: number, body: unknown, req?: Request) {
+  return new Response(JSON.stringify(body), { status, headers: { ...corsHeaders(req), 'Content-Type': 'application/json' } });
 }
 
 // The page always uploads JPEG (it re-encodes every photo), so a pure-JS
@@ -119,7 +116,7 @@ function gpsDistance(lat1: number, lng1: number, lat2: number, lng2: number): nu
 }
 
 Deno.serve(async (req) => {
-  if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders(req) });
   if (req.method !== 'POST') return reply(405, { error: 'POST only' });
 
   const jwt = (req.headers.get('Authorization') ?? '').replace(/^Bearer\s+/i, '');
