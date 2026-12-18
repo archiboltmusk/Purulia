@@ -295,7 +295,19 @@ Deno.serve(async (req) => {
   const asUser = createClient(SUPABASE_URL, ANON_KEY, { global: { headers: { Authorization: `Bearer ${jwt}` } } });
   const { data: { user } } = await asUser.auth.getUser(jwt);
   if (!user) return reply(401, { error: 'sign-in required' }, req);
-  if (isRateLimited(user.id)) return reply(429, { error: 'rate limit exceeded' }, req);
+  let allowed = !isRateLimited(user.id);
+  try {
+    const adminForRate = createClient(SUPABASE_URL, SERVICE_KEY);
+    const { data: ok, error: rateErr } = await adminForRate.rpc('kasa_ai_rate_take', {
+      p_key: user.id,
+      p_window_seconds: Math.floor(RATE_LIMIT_WINDOW_MS / 1000),
+      p_max_hits: RATE_LIMIT_MAX,
+    });
+    if (!rateErr && typeof ok === 'boolean') allowed = ok;
+  } catch (_) {
+    // Migration may not be applied yet; keep in-memory fallback active.
+  }
+  if (!allowed) return reply(429, { error: 'rate limit exceeded' }, req);
   const contentLen = Number(req.headers.get('content-length') || 0);
   if (contentLen > MAX_BODY_BYTES) return reply(413, { error: 'payload too large' }, req);
 
