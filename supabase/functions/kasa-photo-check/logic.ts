@@ -135,3 +135,77 @@ export function visionHealthFromError(body: VisionError): string {
   for (const r of reasons) if (VISION_REASONS[r]) return VISION_REASONS[r];
   return body?.error?.status === 'INVALID_ARGUMENT' ? 'ok' : 'error';
 }
+
+/** Rotates a 9x9 grayscale grid 90 degrees clockwise. */
+export function rotateGray90(gray: ArrayLike<number>): number[] {
+  const out = new Array(GRID * GRID);
+  for (let y = 0; y < GRID; y++) {
+    for (let x = 0; x < GRID; x++) {
+      out[x * GRID + (GRID - 1 - y)] = gray[y * GRID + x];
+    }
+  }
+  return out;
+}
+
+/** Horizontally mirrors a 9x9 grayscale grid. */
+export function flipGrayH(gray: ArrayLike<number>): number[] {
+  const out = new Array(GRID * GRID);
+  for (let y = 0; y < GRID; y++) {
+    for (let x = 0; x < GRID; x++) {
+      out[y * GRID + (GRID - 1 - x)] = gray[y * GRID + x];
+    }
+  }
+  return out;
+}
+
+/** Box-filters a centered crop of an RGBA bitmap down to the 9x9 grayscale grid. */
+export function grayCenterCropThumb(rgba: ArrayLike<number>, width: number, height: number, cropFraction = 0.8): number[] {
+  const cw = Math.max(GRID, Math.floor(width * cropFraction));
+  const ch = Math.max(GRID, Math.floor(height * cropFraction));
+  const ox = Math.floor((width - cw) / 2);
+  const oy = Math.floor((height - ch) / 2);
+  const sums = new Array(GRID * GRID).fill(0);
+  const counts = new Array(GRID * GRID).fill(0);
+  for (let y = 0; y < ch; y++) {
+    const cy = Math.min(GRID - 1, Math.floor((y * GRID) / ch));
+    const sy = oy + y;
+    for (let x = 0; x < cw; x++) {
+      const cx = Math.min(GRID - 1, Math.floor((x * GRID) / cw));
+      const sx = ox + x;
+      const i = (sy * width + sx) * 4;
+      sums[cy * GRID + cx] += 0.299 * rgba[i] + 0.587 * rgba[i + 1] + 0.114 * rgba[i + 2];
+      counts[cy * GRID + cx]++;
+    }
+  }
+  return sums.map((s, i) => s / Math.max(1, counts[i]));
+}
+
+/** Computes canonical dHash plus rotated (90/180/270) and mirrored variants. */
+export function dhashVariantsFromGray(gray: ArrayLike<number>): string[] {
+  const r90 = rotateGray90(gray);
+  const r180 = rotateGray90(r90);
+  const r270 = rotateGray90(r180);
+  const flipped = flipGrayH(gray);
+  return Array.from(new Set([
+    dhashFromGray(gray),
+    dhashFromGray(r90),
+    dhashFromGray(r180),
+    dhashFromGray(r270),
+    dhashFromGray(flipped),
+  ]));
+}
+
+/** True if any variant hash matches any candidate hash within distance threshold. */
+export function isSamePhotoAnyVariant(
+  variants: string[],
+  candidates: string[],
+  maxDist = 6,
+  minInformative = 24
+): boolean {
+  for (const v of variants) {
+    for (const c of candidates) {
+      if (isSamePhoto(v, c, maxDist, minInformative)) return true;
+    }
+  }
+  return false;
+}

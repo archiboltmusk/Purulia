@@ -27,6 +27,11 @@ jobs:
       - name: Fingerprint today's public data
         run: node tools/public-record.mjs
 
+      - name: Update and verify SHA-256 record manifest
+        run: |
+          node tools/verify-record-hash.mjs
+          node tools/verify-record-hash.mjs --verify
+
       - name: Commit
         run: |
           git config user.name "kasa-record-bot"
@@ -40,7 +45,7 @@ jobs:
         continue-on-error: true
         run: |
           d=$(date -u +%F)
-          for f in "record/${d:0:4}/$d.txt" record/MANIFEST.txt; do
+          for f in "record/${d:0:4}/$d.txt" record/MANIFEST.txt record/MANIFEST.sha256.json; do
             curl -sS -o /dev/null -w "%{http_code} $f\n" --max-time 60 \
               "https://web.archive.org/save/https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main/$f" || true
           done

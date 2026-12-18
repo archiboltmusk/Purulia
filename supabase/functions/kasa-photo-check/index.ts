@@ -14,7 +14,7 @@ import jpeg from 'npm:jpeg-js@0.4.4';
 import { encodeBase64 } from 'jsr:@std/encoding@1/base64';
 import * as jose from 'npm:jose@5.8.0';
 import exifParser from 'npm:exif-parser@0.1.12';
-import { JPEG_OPTIONS, dhashFromGray, garbageScore, grayThumb, isPhotoPath, isUnsafe, visionHealthFromError } from './logic.ts';
+import { JPEG_OPTIONS, dhashFromGray, dhashVariantsFromGray, garbageScore, grayCenterCropThumb, grayThumb, isPhotoPath, isUnsafe, visionHealthFromError } from './logic.ts';
 import { corsHeaders } from '../_shared/cors.ts';
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
@@ -33,12 +33,18 @@ function reply(status: number, body: unknown, req?: Request) {
 
 // The page always uploads JPEG (it re-encodes every photo), so a pure-JS
 // decoder is enough — no native or WebAssembly code for the runtime to load.
-function perceptualHash(bytes: Uint8Array): string | null {
+function perceptualHashes(bytes: Uint8Array): { primary: string | null; variants: string[] } {
   try {
     const img = jpeg.decode(bytes, JPEG_OPTIONS);
-    return dhashFromGray(grayThumb(img.data, img.width, img.height));
+    const fullGray = grayThumb(img.data, img.width, img.height);
+    const cropGray = grayCenterCropThumb(img.data, img.width, img.height, 0.8);
+    const variants = Array.from(new Set([
+      ...dhashVariantsFromGray(fullGray),
+      dhashFromGray(cropGray),
+    ]));
+    return { primary: variants[0] ?? null, variants };
   } catch (_) {
-    return null;
+    return { primary: null, variants: [] };
   }
 }
 
@@ -150,7 +156,7 @@ Deno.serve(async (req) => {
 
   const sha256 = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)))
     .map((b) => b.toString(16).padStart(2, '0')).join('');
-  const dhash = perceptualHash(bytes);
+  const { primary: dhash, variants: dhashVariants } = perceptualHashes(bytes);
 
   // Extract EXIF GPS data from the photo itself.
   let exifGps = extractExifGPS(bytes);
@@ -187,6 +193,7 @@ Deno.serve(async (req) => {
     p_exif_gps_lat: exifGps?.lat ?? null, p_exif_gps_lng: exifGps?.lng ?? null,
     p_exif_match: exifMatch,
   });
+  void dhashVariants;
   if (recErr) {
     console.error('photo check recording failed', recErr);
     return reply(500, { error: 'photo_check_error' });

@@ -17,7 +17,7 @@ const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 const JWT_SECRET = Deno.env.get('KASA_PHOTO_TOKEN_SECRET');
 
 if (!JWT_SECRET) {
-  console.warn('KASA_PHOTO_TOKEN_SECRET not set — token generation disabled');
+  throw new Error('KASA_PHOTO_TOKEN_SECRET must be set (fail closed)');
 }
 
 // CORS handled via shared corsHeaders(req)
@@ -41,7 +41,7 @@ Deno.serve(async (req) => {
     // Generate a JWT token valid for 5 minutes.
     // Token includes: user_id, a random nonce, and expiration.
     // Browser must include this token in the photo check request.
-    const nonce = Math.random().toString(36).slice(2, 15);
+    const nonce = crypto.randomUUID();
     const secret = new TextEncoder().encode(JWT_SECRET);
     const alg = 'HS256';
     const token = await new jose.SignJWT({
