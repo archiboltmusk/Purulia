@@ -1,0 +1,208 @@
+<!-- Drop-in minimal 4-tab + More navigation bar for Parishkar (NammaKasa-inspired)
+     Uses existing tokens from kasa.css (--ink, --ink2, --amber, --border, --text-hi, --text-md, --serif).
+     Replaces the 28-link drawer inside kasa.html. -->
+
+<style>
+  .pk-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px;
+    background: var(--ink);
+    border-bottom: 1px solid var(--border);
+    font-family: var(--serif);
+  }
+  .pk-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-hi);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: -0.01em;
+  }
+  .pk-report-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--amber);
+    color: #fff;
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .pk-report-cta:hover { background: var(--amber2); }
+
+  .pk-tabs {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 45;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    background: var(--ink);
+    border-top: 1px solid var(--border);
+    font-family: var(--serif);
+  }
+  .pk-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 6px 4px;
+    border: 0;
+    background: transparent;
+    color: var(--text-md);
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .pk-tab[aria-current="page"],
+  .pk-tab.is-active {
+    color: var(--amber);
+  }
+  .pk-tab-icon { font-size: 18px; line-height: 1; }
+
+  .pk-more-sheet {
+    width: min(420px, calc(100vw - 24px));
+    padding: 18px;
+    border: 1px solid var(--border2);
+    border-radius: 16px;
+    background: var(--ink);
+    color: var(--text-hi);
+    font-family: var(--serif);
+  }
+  .pk-more-sheet::backdrop { background: rgba(0, 0, 0, 0.45); }
+  .pk-more-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .pk-more-list {
+    display: grid;
+    gap: 4px;
+  }
+  .pk-more-list a {
+    padding: 10px 12px;
+    border-radius: 10px;
+    color: var(--text-hi);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .pk-more-list a:hover { background: var(--ink2); }
+  .pk-more-legal {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 12px;
+  }
+  .pk-more-legal a { color: var(--text-md); text-decoration: none; }
+
+  @media (min-width: 768px) {
+    .pk-tabs {
+      position: sticky;
+      top: 56px;
+      bottom: auto;
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      padding: 6px 16px;
+      border-top: 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .pk-tab {
+      flex-direction: row;
+      gap: 6px;
+      font-size: 13px;
+      padding: 6px 10px;
+    }
+    .pk-tab-icon { font-size: 15px; }
+  }
+</style>
+
+<header class="pk-topbar">
+  <a href="kasa.html" class="pk-brand" aria-label="Parishkar">
+    <span class="k-mark" aria-hidden="true"></span>
+    <span>Parishkar</span>
+  </a>
+  <button type="button" class="pk-report-cta" data-action="open-report" data-i18n="cta_report_30s">
+    + Report (30s)
+  </button>
+</header>
+
+<nav class="pk-tabs" aria-label="Primary navigation">
+  <a href="kasa.html" class="pk-tab is-active" aria-current="page" data-i18n="nav_map">
+    <span class="pk-tab-icon" aria-hidden="true">🗺️</span>
+    <span>Map</span>
+  </a>
+  <button type="button" class="pk-tab" data-action="open-report" data-i18n="nav_report">
+    <span class="pk-tab-icon" aria-hidden="true">📷</span>
+    <span>Report</span>
+  </button>
+  <a href="ward.html" class="pk-tab" data-i18n="nav_leaderboard">
+    <span class="pk-tab-icon" aria-hidden="true">📊</span>
+    <span>Leaderboard</span>
+  </a>
+  <a href="case.html" class="pk-tab" data-i18n="nav_track">
+    <span class="pk-tab-icon" aria-hidden="true">🔍</span>
+    <span>Track</span>
+  </a>
+  <button type="button" class="pk-tab" id="pk-more-btn" aria-haspopup="dialog" aria-controls="pk-more-dialog" data-i18n="nav_more">
+    <span class="pk-tab-icon" aria-hidden="true">⋯</span>
+    <span>More</span>
+  </button>
+</nav>
+
+<dialog id="pk-more-dialog" class="pk-more-sheet" aria-label="More Parishkar pages">
+  <div class="pk-more-head">
+    <strong>More</strong>
+    <button type="button" id="pk-more-close" aria-label="Close">✕</button>
+  </div>
+  <div class="pk-more-list">
+    <a href="analytics.html">Stats &amp; trends</a>
+    <a href="open-data.html">Open data (CSV / JSON)</a>
+    <a href="communities.html">Communities &amp; noticeboard</a>
+    <a href="add-town.html">Add your town</a>
+    <a href="admin.html">Admin &amp; partner queue</a>
+  </div>
+  <div class="pk-more-legal">
+    <a href="methodology.html">How it works</a>
+    <a href="rules.html">Rules</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+  </div>
+</dialog>
+
+<script>
+  (function () {
+    const btn = document.getElementById('pk-more-btn');
+    const dlg = document.getElementById('pk-more-dialog');
+    const closeBtn = document.getElementById('pk-more-close');
+    if (btn && dlg && typeof dlg.showModal === 'function') {
+      btn.addEventListener('click', () => dlg.showModal());
+      if (closeBtn) closeBtn.addEventListener('click', () => dlg.close());
+      dlg.addEventListener('click', (e) => {
+        if (e.target === dlg) dlg.close();
+      });
+    }
+  })();
+</script>

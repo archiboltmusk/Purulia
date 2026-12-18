@@ -9,8 +9,10 @@ supabase
 tests
 tools
 deploy
+_archive
 *.md
 og-card.html
+nav-minimal.html
 .gitignore
 .assetsignore
 vercel.json
