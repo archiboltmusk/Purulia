@@ -1,7 +1,7 @@
 # Quick Mac Safari Test (5 minutes)
 
 ## URL
-https://archiboltmusk.github.io/Purulia/kasa.html
+https://archiboltmusk.github.io/parishkar/kasa.html
 
 ## Test Steps
 

@@ -1311,7 +1311,7 @@ async function loadBugs(){
 /* Letters to offices: a letter per office (the municipality for town wards, the BDO for a
    village block) listing its open reports. The kasa-office-letters function emails the same
    letter every Monday; this shows what went out and lets the admin copy a letter by hand. */
-const SITE = 'https://archiboltmusk.github.io/Purulia/';
+const SITE = 'https://archiboltmusk.github.io/parishkar/';
 async function loadLetters(){
   const el = document.getElementById('adLetters');
   if (!el) return;

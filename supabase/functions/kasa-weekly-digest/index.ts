@@ -8,7 +8,7 @@
 // Deploy:  supabase functions deploy kasa-weekly-digest
 // Secrets: RESEND_API_KEY      (required; shared with the other alerts)
 //          DIGEST_FROM         (optional; default "Parishkar Bengal <onboarding@resend.dev>")
-//          SITE_URL            (optional; default https://archiboltmusk.github.io/Purulia)
+//          SITE_URL            (optional; default https://archiboltmusk.github.io/parishkar)
 
 import { createClient } from 'npm:@supabase/supabase-js@2.45.4';
 
@@ -16,7 +16,7 @@ const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 const RESEND_KEY = Deno.env.get('RESEND_API_KEY') ?? '';
 const FROM = Deno.env.get('DIGEST_FROM') || 'Parishkar Bengal <onboarding@resend.dev>';
-const SITE = (Deno.env.get('SITE_URL') || 'https://archiboltmusk.github.io/Purulia').replace(/\/$/, '');
+const SITE = (Deno.env.get('SITE_URL') || 'https://archiboltmusk.github.io/parishkar').replace(/\/$/, '');
 
 interface Ward { ward: number; councillor: string | null; new: number; fixed: number; open: number; overdue: number;
   oldest: { id: string; category: string; landmark: string | null; days: number }[] }

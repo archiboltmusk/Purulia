@@ -1,6 +1,6 @@
 # Parishkar desktop (macOS + Linux)
 
-Tauri 2 window over the live site (`https://archiboltmusk.github.io/Purulia/kasa.html`). Every page, filter, case file and the moderator screens (`admin.html`, `partner.html`) run the site's own code against the same Supabase rules, so nothing is duplicated and nothing drifts. Not published to the website (excluded in `github-pages.yml` and `.assetsignore`).
+Tauri 2 window over the live site (`https://archiboltmusk.github.io/parishkar/kasa.html`). Every page, filter, case file and the moderator screens (`admin.html`, `partner.html`) run the site's own code against the same Supabase rules, so nothing is duplicated and nothing drifts. Not published to the website (excluded in `github-pages.yml` and `.assetsignore`).
 
 Why Tauri, not Electron: it uses the system web view, so the app is about 2 MB (Electron ships Chromium, 100 MB+), starts faster and gets OS security updates. Same tool as the owner's `harbor` repo.
 

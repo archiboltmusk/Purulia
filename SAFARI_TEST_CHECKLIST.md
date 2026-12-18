@@ -51,7 +51,7 @@
 
 ## Testing Instructions
 1. Open Safari on Mac
-2. Go to: https://archiboltmusk.github.io/Purulia/kasa.html
+2. Go to: https://archiboltmusk.github.io/parishkar/kasa.html
 3. Open DevTools: Cmd+Option+I
 4. Go to Network tab to watch requests
 5. Follow checklist above

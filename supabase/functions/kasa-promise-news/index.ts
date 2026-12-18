@@ -50,7 +50,7 @@ interface Item { url: string; title: string; source: string; published_at: strin
 async function search(query: string, lang: string): Promise<Item[]> {
   const url = `https://news.google.com/rss/search?q=${encodeURIComponent(query + ' when:30d')}` +
     (lang === 'bn' ? '&hl=bn&gl=IN&ceid=IN:bn' : lang === 'hi' ? '&hl=hi&gl=IN&ceid=IN:hi' : '&hl=en-IN&gl=IN&ceid=IN:en');
-  const res = await fetch(url, { headers: { 'User-Agent': 'ParishkarPurulia/1.0 (+https://archiboltmusk.github.io/Purulia/promises.html)' } });
+  const res = await fetch(url, { headers: { 'User-Agent': 'ParishkarPurulia/1.0 (+https://archiboltmusk.github.io/parishkar/promises.html)' } });
   if (!res.ok) throw new Error(`${query}: HTTP ${res.status}`);
   const xml = await res.text();
   const items: Item[] = [];

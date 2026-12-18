@@ -5,7 +5,7 @@ Thanks for helping. This repo holds two things: the **Parishkar Bengal** bluepri
 ## Ways to help
 
 - **Report a problem with the site** — open an issue with the *Bug report* template.
-- **Suggest a feature** — use the *Feature request* template, or the public [suggestions page](https://archiboltmusk.github.io/Purulia/suggest-feature.html).
+- **Suggest a feature** — use the *Feature request* template, or the public [suggestions page](https://archiboltmusk.github.io/parishkar/suggest-feature.html).
 - **Report a civic problem in Purulia** — use the app itself, not GitHub issues.
 - **Security issue** — never open a public issue; follow [SECURITY.md](SECURITY.md).
 - **Run it in your own town** — see [DEPLOY.md](DEPLOY.md).
@@ -25,7 +25,7 @@ Read [CLAUDE.md](CLAUDE.md) first: it maps every page, module and RPC, so you on
 Any static file server works:
 
 ```sh
-git clone https://github.com/archiboltmusk/Purulia.git
+git clone https://github.com/archiboltmusk/parishkar.git
 cd Purulia
 python3 -m http.server 8000   # then open http://localhost:8000/kasa.html
 ```

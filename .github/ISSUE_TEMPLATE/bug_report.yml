@@ -11,7 +11,7 @@ body:
     attributes:
       label: Page
       description: Which page or link?
-      placeholder: https://archiboltmusk.github.io/Purulia/kasa.html
+      placeholder: https://archiboltmusk.github.io/parishkar/kasa.html
     validations:
       required: true
   - type: textarea

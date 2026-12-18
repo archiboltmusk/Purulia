@@ -503,7 +503,7 @@ workers (Cloudflare)
 Build static site
   → HTML, JS, CSS only (no Next.js/build step)
   → Deploy to GitHub Pages
-  → Site live at archiboltmusk.github.io/Purulia/
+  → Site live at archiboltmusk.github.io/parishkar/
 ```
 
 #### `.github/workflows/public-record.yml` (Scheduled 1am UTC daily)

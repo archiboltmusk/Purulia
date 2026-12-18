@@ -213,7 +213,7 @@
     g.fillText('Fixed means neighbours confirmed it on the spot.', PAD, 1150, W - 2 * PAD);
     g.fillStyle = '#DD3333'; g.fillRect(0, H - 120, W, 120);
     g.fillStyle = '#0a0805'; g.font = `700 40px ${serif}`; g.fillText(isPurulia ? 'Parishkar Purulia' : 'Parishkar Bengal', PAD, H - 68);
-    g.font = `500 28px ${mono}`; g.fillText('Report a problem in 30 seconds · archiboltmusk.github.io/Purulia', PAD, H - 28, W - 2 * PAD);
+    g.font = `500 28px ${mono}`; g.fillText('Report a problem in 30 seconds · archiboltmusk.github.io/parishkar', PAD, H - 28, W - 2 * PAD);
     return new Promise((resolve, reject) => c.toBlob(b => (b ? resolve(b) : reject(new Error('card'))), 'image/png'));
   }
 

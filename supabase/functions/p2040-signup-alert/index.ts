@@ -34,7 +34,7 @@ function render(s: Signup): { subject: string; text: string } {
     'New Join sign-up on Parishkar Bengal', '',
     `Name: ${s.name ?? ''}`, `Role: ${s.role ?? ''}`, `Location: ${s.location ?? 'Not provided'}`,
     `Contact: ${s.contact}`, `When: ${when} IST`, '', 'Message:', s.message ?? '(none)', '',
-    'All sign-ups: https://archiboltmusk.github.io/Purulia/admin.html',
+    'All sign-ups: https://archiboltmusk.github.io/parishkar/admin.html',
   ];
   return { subject: `New Join sign-up: ${s.name ?? s.contact} (${s.role ?? 'no role'})`, text: lines.join('\n') };
 }

@@ -1,0 +1,75 @@
+/* Minimal NammaKasa-style bottom tab bar for kasa.html (uses kasa.css tokens). */
+.pk-tabs {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+  background: var(--ink);
+  border-top: 1px solid var(--border);
+  font-family: var(--serif);
+  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.pk-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 2px;
+  border: 0;
+  background: transparent;
+  color: var(--text-md);
+  text-decoration: none;
+  font-family: var(--serif);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.1;
+  cursor: pointer;
+}
+
+.pk-tab:hover {
+  color: var(--text-hi);
+}
+
+.pk-tab[aria-current="page"],
+.pk-tab.is-active {
+  color: var(--amber);
+}
+
+.pk-tab-report {
+  color: var(--amber);
+  font-weight: 700;
+}
+
+.pk-tab-icon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+/* Keep mobile map controls and page footer clear of the fixed tab bar */
+@media (max-width: 767px) {
+  body[data-app-layout] {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+  .k-fab-menu {
+    display: none !important;
+  }
+  .k-map-report-btn {
+    bottom: calc(74px + env(safe-area-inset-bottom)) !important;
+  }
+  .k-map-legend {
+    bottom: calc(76px + env(safe-area-inset-bottom)) !important;
+  }
+}
+
+/* Desktop already has the top k-nav bar; keep this bar compact and mobile-first */
+@media (min-width: 768px) {
+  .pk-tabs {
+    display: none;
+  }
+}

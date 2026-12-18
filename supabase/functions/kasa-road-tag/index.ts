@@ -16,7 +16,7 @@ const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter',
                   'https://overpass.kumi.systems/api/interpreter'];
-const UA = 'ParishkarPurulia/1.0 (civic reporting; https://github.com/archiboltmusk/Purulia)';
+const UA = 'ParishkarPurulia/1.0 (civic reporting; https://github.com/archiboltmusk/parishkar)';
 
 type El = { type: string; id: number; tags?: Record<string, string>; center?: { lat: number; lon: number } };
 

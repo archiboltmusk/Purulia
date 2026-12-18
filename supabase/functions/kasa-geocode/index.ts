@@ -17,7 +17,7 @@ const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 // Public Overpass servers, tried in order (some refuse requests from cloud hosts).
 const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter',
                   'https://overpass.kumi.systems/api/interpreter'];
-const UA = 'ParishkarPurulia/1.0 (civic reporting; https://github.com/archiboltmusk/Purulia)';
+const UA = 'ParishkarPurulia/1.0 (civic reporting; https://github.com/archiboltmusk/parishkar)';
 
 const reply = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });

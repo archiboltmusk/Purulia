@@ -7,7 +7,7 @@
 // Deploy:  supabase functions deploy kasa-bug-alert
 // Secrets: RESEND_API_KEY   (shared with kasa-flag-alert and p2040-signup-alert)
 //          FLAG_ALERT_FROM  (optional; same sender as the flag alerts)
-//          SITE_URL         (optional; default https://archiboltmusk.github.io/Purulia)
+//          SITE_URL         (optional; default https://archiboltmusk.github.io/parishkar)
 
 import { createClient } from 'npm:@supabase/supabase-js@2.45.4';
 
@@ -15,7 +15,7 @@ const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 const RESEND_KEY = Deno.env.get('RESEND_API_KEY') ?? '';
 const FROM = Deno.env.get('FLAG_ALERT_FROM') || 'Parishkar Bengal <onboarding@resend.dev>';
-const SITE = (Deno.env.get('SITE_URL') || 'https://archiboltmusk.github.io/Purulia').replace(/\/$/, '');
+const SITE = (Deno.env.get('SITE_URL') || 'https://archiboltmusk.github.io/parishkar').replace(/\/$/, '');
 
 interface Bug { id: string; what: string; email: string | null; page_url: string | null; user_agent: string | null; errors: number; at: string }
 

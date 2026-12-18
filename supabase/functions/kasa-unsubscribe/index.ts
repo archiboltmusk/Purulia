@@ -5,7 +5,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2.45.4';
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
-const SITE = (Deno.env.get('SITE_URL') || 'https://archiboltmusk.github.io/Purulia').replace(/\/$/, '');
+const SITE = (Deno.env.get('SITE_URL') || 'https://archiboltmusk.github.io/parishkar').replace(/\/$/, '');
 
 Deno.serve(async (req) => {
   // Handle CORS

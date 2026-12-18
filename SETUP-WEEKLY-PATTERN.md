@@ -29,7 +29,7 @@ In Supabase > Settings > Functions > Secrets:
 RESEND_API_KEY        [your existing key from kasa-weekly-digest]
 PATTERN_DIGEST_TO     [comma-separated email list, optional]
 PATTERN_DIGEST_FROM   [from email, default: Parishkar Purulia <onboarding@resend.dev>]
-SITE_URL              [default: https://archiboltmusk.github.io/Purulia]
+SITE_URL              [default: https://archiboltmusk.github.io/parishkar]
 ```
 
 **Example:**

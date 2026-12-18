@@ -9,7 +9,7 @@
 // Deploy:  supabase functions deploy kasa-office-letters
 // Secrets: RESEND_API_KEY   (shared with the other alerts)
 //          FLAG_ALERT_FROM  (sender; must be on a domain verified in Resend)
-//          SITE_URL         (optional; default https://archiboltmusk.github.io/Purulia)
+//          SITE_URL         (optional; default https://archiboltmusk.github.io/parishkar)
 
 import { createClient } from 'npm:@supabase/supabase-js@2.45.4';
 
@@ -17,7 +17,7 @@ const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 const RESEND_KEY = Deno.env.get('RESEND_API_KEY') ?? '';
 const FROM = Deno.env.get('FLAG_ALERT_FROM') || 'Parishkar Bengal <onboarding@resend.dev>';
-const SITE = (Deno.env.get('SITE_URL') || 'https://archiboltmusk.github.io/Purulia').replace(/\/$/, '') + '/';
+const SITE = (Deno.env.get('SITE_URL') || 'https://archiboltmusk.github.io/parishkar').replace(/\/$/, '') + '/';
 
 interface Report { id: string; created_at: string; ward_no: number | null; category: string; landmark: string | null; sla_days: number | null; councillor: string | null; via?: string | null; kind?: string | null; block?: string | null }
 interface Office { office: string; title: string; addressee: string; emails: string[]; reports: Report[] }

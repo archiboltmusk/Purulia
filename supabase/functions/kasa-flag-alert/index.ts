@@ -13,7 +13,7 @@
 //          At least one of email or Telegram must be set.
 //          FLAG_ALERT_FROM    (optional; default "Parishkar Bengal <onboarding@resend.dev>",
 //                              which only delivers to your own Resend address until you verify a domain)
-//          SITE_URL           (optional; default https://archiboltmusk.github.io/Purulia)
+//          SITE_URL           (optional; default https://archiboltmusk.github.io/parishkar)
 
 import { createClient } from 'npm:@supabase/supabase-js@2.45.4';
 
@@ -23,7 +23,7 @@ const RESEND_KEY = Deno.env.get('RESEND_API_KEY') ?? '';
 const FROM = Deno.env.get('FLAG_ALERT_FROM') || 'Parishkar Bengal <onboarding@resend.dev>';
 const TG_TOKEN = Deno.env.get('TELEGRAM_BOT_TOKEN') ?? '';
 const TG_CHAT = Deno.env.get('TELEGRAM_CHAT_ID') ?? '';
-const SITE = (Deno.env.get('SITE_URL') || 'https://archiboltmusk.github.io/Purulia').replace(/\/$/, '');
+const SITE = (Deno.env.get('SITE_URL') || 'https://archiboltmusk.github.io/parishkar').replace(/\/$/, '');
 
 interface Flag { report_id: string; user_id: string; reason: string; suggested_category: string | null; at: string;
   category: string; ward_no: number | null; block_name: string | null; landmark: string | null;

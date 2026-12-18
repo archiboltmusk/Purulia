@@ -18,34 +18,71 @@ const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 const FREELLM_API_KEY = Deno.env.get('FREELLM_API_KEY') ?? '';
 const FREELLM_API_BASE = (Deno.env.get('FREELLM_API_BASE') || 'https://api.freellmapi.co/v1').replace(/\/$/, '');
 const MAX_TOKENS = 2048;
+const MAX_BODY_BYTES = 16_384;
+const LLM_TIMEOUT_MS = 20_000;
+const RATE_LIMIT_WINDOW_MS = 60_000;
+const RATE_LIMIT_MAX = 10;
 
-const CORS = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
-};
+const ALLOWED_ORIGINS = (Deno.env.get('ALLOWED_ORIGINS') ?? '')
+  .split(',')
+  .map((s) => s.trim())
+  .filter(Boolean);
 
-function reply(status: number, body: unknown) {
-  return new Response(JSON.stringify(body), { status, headers: { ...CORS, 'Content-Type': 'application/json' } });
+const rateHits = new Map<string, number[]>();
+function isRateLimited(key: string): boolean {
+  const now = Date.now();
+  const hits = (rateHits.get(key) ?? []).filter((t) => now - t < RATE_LIMIT_WINDOW_MS);
+  if (hits.length >= RATE_LIMIT_MAX) {
+    rateHits.set(key, hits);
+    return true;
+  }
+  hits.push(now);
+  rateHits.set(key, hits);
+  return false;
+}
+
+function corsHeaders(req?: Request): Record<string, string> {
+  const origin = req?.headers.get('Origin') ?? '';
+  const allow = !ALLOWED_ORIGINS.length
+    ? '*'
+    : (ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0]);
+  return {
+    'Access-Control-Allow-Origin': allow,
+    'Vary': 'Origin',
+    'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+  };
+}
+
+function reply(status: number, body: unknown, req?: Request) {
+  return new Response(JSON.stringify(body), { status, headers: { ...corsHeaders(req), 'Content-Type': 'application/json' } });
 }
 
 interface ChatMessage { role: 'system' | 'user' | 'assistant'; content: string }
 
 async function callFreeLLM(messages: ChatMessage[], temperature = 0.3): Promise<string> {
   if (!FREELLM_API_KEY) throw new Error('FREELLM_API_KEY not configured');
-  const res = await fetch(`${FREELLM_API_BASE}/chat/completions`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'Authorization': `Bearer ${FREELLM_API_KEY}`,
-    },
-    body: JSON.stringify({
-      model: 'gpt-4o-mini',
-      messages,
-      temperature,
-      max_tokens: MAX_TOKENS,
-    }),
-  });
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), LLM_TIMEOUT_MS);
+  let res: Response;
+  try {
+    res = await fetch(`${FREELLM_API_BASE}/chat/completions`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${FREELLM_API_KEY}`,
+      },
+      body: JSON.stringify({
+        model: 'gpt-4o-mini',
+        messages,
+        temperature,
+        max_tokens: MAX_TOKENS,
+      }),
+      signal: controller.signal,
+    });
+  } finally {
+    clearTimeout(timer);
+  }
   if (!res.ok) {
     const err = await res.text().catch(() => '');
     throw new Error(`FreeLLM ${res.status}: ${err}`);
@@ -214,7 +251,7 @@ async function generateDraft(type: 'rti' | 'grievance' | 'escalation', report: a
   
   const catLabel = catLabels[report.category] || report.category;
   const place = report.ward_no ? `Ward ${report.ward_no}` : report.block_name ? `${report.block_name} block` : 'unknown location';
-  const link = `https://archiboltmusk.github.io/Purulia/kasa.html?report=${report.id}`;
+  const link = `https://archiboltmusk.github.io/parishkar/kasa.html?report=${report.id}`;
   
   let chainInfo = '';
   if (report.ward_no) {
@@ -249,7 +286,7 @@ Use formal email format.`;
 }
 
 Deno.serve(async (req) => {
-  if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders(req) });
   if (req.method !== 'POST') return reply(405, { error: 'POST only' });
 
   if (!FREELLM_API_KEY) return reply(503, { error: 'AI service not configured (set FREELLM_API_KEY)' });
@@ -257,7 +294,10 @@ Deno.serve(async (req) => {
   const jwt = (req.headers.get('Authorization') ?? '').replace(/^Bearer\s+/i, '');
   const asUser = createClient(SUPABASE_URL, ANON_KEY, { global: { headers: { Authorization: `Bearer ${jwt}` } } });
   const { data: { user } } = await asUser.auth.getUser(jwt);
-  if (!user) return reply(401, { error: 'sign-in required' });
+  if (!user) return reply(401, { error: 'sign-in required' }, req);
+  if (isRateLimited(user.id)) return reply(429, { error: 'rate limit exceeded' }, req);
+  const contentLen = Number(req.headers.get('content-length') || 0);
+  if (contentLen > MAX_BODY_BYTES) return reply(413, { error: 'payload too large' }, req);
 
   let body: { task: string; report_id?: string; draft_type?: 'rti' | 'grievance' | 'escalation' } = {};
   try { body = await req.json(); } catch (_) { return reply(400, { error: 'invalid JSON' }); }

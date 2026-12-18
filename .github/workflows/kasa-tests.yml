@@ -43,6 +43,16 @@ jobs:
           node-version: '22'
       - name: Syntax check
         run: for f in internet-speed.js internet-speed-core.mjs system-journey.js system-tools.js system-core.js system-private.js system-policies.js system-twin.js system.js system-admin.js tourism-catalogue.js tourism-map.mjs data-freshness.js case-work.js tourism.js tourism-engine.js maplibre-global.mjs partner.js theme-init.js kasa.js map-layers.js money-metrics.js boundary-live.js kasa-i18n.js solutions.js rti.js rti-letter.js rti-letter-i18n.js digest-sheet.js kasa-photo-meta.js admin.js sw.js config.js schools.js adopt.js dogs.js works.js snakes.js pandals.js hostel.js waste.js toilets.js promises.js noticeboard.js bug-report.js source-fix.js translate-fix.js assistant.js page-lang.js version.js places.js add-town.js districts.js place-facts.js data-place.js home-place.js circle-place.js municipality-place.js godseye.js air.js analytics.js digest.js routes.js money.js case.js stories.js calendar.js compare.js record.js admin-evidence.js admin-signals.js mp.js offices.js; do node --check "$f"; done
+      - name: Service worker cache bumped on core UI edits
+        if: github.event_name == 'pull_request'
+        run: |
+          CHANGED=$(git diff --name-only origin/${{ github.base_ref }}...HEAD)
+          if echo "$CHANGED" | grep -qE '^(kasa\.html|kasa\.css|kasa\.js|kasa-i18n\.js|nav-minimal\.css)$'; then
+            if ! echo "$CHANGED" | grep -q '^sw\.js$'; then
+              echo "::error::Core UI files changed without bumping VERSION in sw.js"
+              exit 1
+            fi
+          fi
       - run: node --test tests/internet-speed.test.mjs
       - name: Tourism planner and quoted costs
         run: node --test tests/system.test.cjs tests/tourism.test.cjs tests/data-freshness.test.cjs

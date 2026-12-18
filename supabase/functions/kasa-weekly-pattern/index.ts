@@ -7,7 +7,7 @@
 // Secrets: RESEND_API_KEY      (required; shared with other alerts)
 //          PATTERN_DIGEST_TO    (optional; email recipients, comma-sep)
 //          PATTERN_DIGEST_FROM  (optional; default "Parishkar Bengal <onboarding@resend.dev>")
-//          SITE_URL             (optional; default https://archiboltmusk.github.io/Purulia)
+//          SITE_URL             (optional; default https://archiboltmusk.github.io/parishkar)
 
 import { createClient } from 'npm:@supabase/supabase-js@2.45.4';
 
@@ -16,7 +16,7 @@ const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 const RESEND_KEY = Deno.env.get('RESEND_API_KEY') ?? '';
 const TO = (Deno.env.get('PATTERN_DIGEST_TO') || '').split(',').map(s => s.trim()).filter(Boolean);
 const FROM = Deno.env.get('PATTERN_DIGEST_FROM') || 'Parishkar Bengal <onboarding@resend.dev>';
-const SITE = (Deno.env.get('SITE_URL') || 'https://archiboltmusk.github.io/Purulia').replace(/\/$/, '');
+const SITE = (Deno.env.get('SITE_URL') || 'https://archiboltmusk.github.io/parishkar').replace(/\/$/, '');
 
 interface Pattern {
   type: string;

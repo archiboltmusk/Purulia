@@ -2,4 +2,4 @@ User-agent: *
 Disallow: /Purulia/admin.html
 Allow: /
 
-Sitemap: https://archiboltmusk.github.io/Purulia/sitemap.xml
+Sitemap: https://archiboltmusk.github.io/parishkar/sitemap.xml
